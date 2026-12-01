@@ -1,0 +1,148 @@
+LANDMARK TRACKER - mod pour Moon Sweepers
+==========================================
+
+Ce que fait le mod
+------------------
+- F6 ouvre une liste de tous les drapeaux et sites de mission spatiale
+  que tu n'as pas encore débloqués, triée du plus proche au plus loin.
+  Ceux déjà débloqués n'apparaissent pas.
+- Clique sur une ligne pour suivre cette cible :
+    * un léger halo lumineux (doré pour un drapeau, bleu clair pour un site)
+      apparaît au-dessus d'elle et "respire" doucement, sans clignoter ;
+    * son nom et sa distance s'affichent à l'écran ;
+    * si elle est hors de l'écran, une flèche au bord indique où tourner.
+- Quand tu débloques la cible, le suivi s'arrête tout seul.
+- F7 (ou le bouton "Arrêter" dans la liste) arrête le suivi.
+- La molette de la souris fait défiler la liste. Les boutons
+  Tous / Drapeaux / Sites filtrent la liste.
+
+Contenu du zip
+--------------
+  LISEZMOI.txt                                    (ce fichier)
+  BepInEx\plugins\LandmarkTracker\LandmarkTracker.dll   (le mod)
+
+
+IMPORTANT AVANT DE COMMENCER
+----------------------------
+Moon Sweepers est un jeu récent (Unity 6). BepInEx tout seul NE MARCHE PAS
+avec ce jeu : il faut OBLIGATOIREMENT ajouter le "Moon Sweepers Patcher".
+Sans lui, aucun mod BepInEx ne se charge, celui-ci compris.
+
+Configuration testée et qui fonctionne :
+  - BepInEx 6.0.0-be.793 (Unity.IL2CPP win-x64), installé par Vortex
+  - Moon Sweepers Patcher v1.0.2 (Nexus Mods)
+
+
+ÉTAPE 1 - Installer BepInEx et le patcher avec Vortex
+------------------------------------------------------
+1. Ouvre Vortex et sélectionne le jeu Moon Sweepers
+   (Jeux > chercher "Moon Sweepers" > Gérer).
+2. Va sur la page Nexus du patcher :
+     https://www.nexusmods.com/moonsweepers/mods/9
+   Clique sur "Mod Manager Download" (ou "Vortex").
+3. Dans Vortex, onglet "Mods" : le patcher apparaît. Clique sur
+   "Installer" puis "Activer" s'il n'est pas déjà activé.
+   Vortex propose aussi d'installer BepInEx s'il manque : accepte.
+4. Clique sur "Déployer" (Deploy) en haut si Vortex le demande.
+
+Pour vérifier : dans le dossier du jeu (voir ÉTAPE 2 pour le trouver),
+ces éléments doivent exister :
+  - winhttp.dll
+  - BepInEx\core\
+  - BepInEx\patchers\MoonSweepers.ModEngine\MoonSweepers.ModEngine.dll
+
+
+ÉTAPE 2 - Trouver le dossier du jeu
+-----------------------------------
+Dans Steam : clic droit sur Moon Sweepers > Gérer > Parcourir les fichiers
+locaux. Une fenêtre s'ouvre sur le dossier du jeu, celui qui contient
+MoonSweepers.exe. En général :
+  C:\Program Files (x86)\Steam\steamapps\common\Moon Sweepers
+
+
+ÉTAPE 3 - Lancer le jeu une première fois (obligatoire)
+-------------------------------------------------------
+1. Lance Moon Sweepers depuis Steam (ou Vortex).
+2. Le premier démarrage est plus long (environ 1 minute) : le patcher
+   prépare des fichiers. C'est normal, ne ferme pas le jeu.
+3. Attends d'arriver au menu principal, puis quitte le jeu.
+
+Pour vérifier : le dossier BepInEx\interop doit maintenant exister dans
+le dossier du jeu (il contient une centaine de fichiers .dll).
+S'il n'existe pas, l'ÉTAPE 1 n'est pas correcte : revois-la.
+
+
+ÉTAPE 4 - Installer Landmark Tracker
+------------------------------------
+Méthode conseillée (à la main, la plus sûre) :
+1. Ferme le jeu.
+2. Ouvre le zip. Copie le dossier "BepInEx" qu'il contient.
+3. Colle-le dans le dossier du jeu (celui de l'ÉTAPE 2).
+   Windows demande s'il faut fusionner les dossiers : réponds Oui.
+   Il peut demander une autorisation administrateur : accepte.
+4. Vérifie que ce fichier existe :
+     <dossier du jeu>\BepInEx\plugins\LandmarkTracker\LandmarkTracker.dll
+
+Attention à ne pas créer un dossier en double comme
+  BepInEx\BepInEx\plugins\...   ou   BepInEx\plugins\BepInEx\...
+Le mod ne serait pas trouvé.
+
+Ce fichier ajouté à la main ne gêne pas Vortex : Vortex ne touche qu'aux
+fichiers qu'il a installés lui-même.
+
+Méthode Vortex (si tu préfères) :
+1. Dans Vortex, onglet "Mods", glisse le zip dans la zone
+   "Déposer un fichier" en bas (ou bouton "Installer depuis un fichier").
+2. Installe puis active le mod, puis "Déployer".
+3. VÉRIFIE ensuite que le fichier est bien arrivé à cet endroit exact :
+     <dossier du jeu>\BepInEx\plugins\LandmarkTracker\LandmarkTracker.dll
+   Si Vortex l'a mis ailleurs, désinstalle-le de Vortex et utilise la
+   méthode à la main.
+
+
+ÉTAPE 5 - Utiliser le mod
+-------------------------
+1. Lance le jeu et entre dans une partie (pas seulement le menu).
+2. Appuie sur F6 : la liste s'ouvre, la souris devient visible.
+3. Clique sur un drapeau ou un site pour le suivre.
+4. Appuie de nouveau sur F6 pour fermer la liste et jouer.
+5. F7 arrête le suivi.
+
+Réglage facultatif : l'intensité du halo se règle dans
+  BepInEx\config\moonsweepers.landmarktracker.cfg
+ligne "GlowStrength" (1.0 par défaut, 0.5 = plus discret, 2.0 = plus fort).
+Ce fichier apparaît après le premier lancement avec le mod.
+
+
+EN CAS DE PROBLÈME
+------------------
+Le journal de BepInEx est ici :
+  <dossier du jeu>\BepInEx\LogOutput.log
+Ouvre-le avec le Bloc-notes.
+
+- La ligne "Landmark Tracker loaded" est présente :
+    le mod est bien chargé.
+- La ligne "Landmark Tracker loaded" est absente :
+    le fichier .dll n'est pas au bon endroit (revois l'ÉTAPE 4).
+- "Unsupported metadata version found! We support 23-106, got 108"
+  suivi de rien d'autre du patcher :
+    le patcher n'est pas installé ou pas activé (revois l'ÉTAPE 1).
+- F6 affiche "Monde lunaire pas encore chargé" :
+    tu es dans un menu. Entre dans une partie.
+- Rien ne s'affiche du tout avec F6 :
+    envoie le fichier LogOutput.log à la personne qui t'a donné le mod.
+
+Après une mise à jour du jeu, il peut falloir supprimer le dossier
+BepInEx\interop et relancer le jeu une fois (comme à l'ÉTAPE 3).
+Si une mise à jour casse le patcher, il faudra attendre une nouvelle
+version du patcher sur Nexus.
+
+
+À SAVOIR
+--------
+- Le mod n'agit que sur ton écran : il ne modifie ni ta sauvegarde
+  ni les fichiers du jeu.
+- En multijoueur, chacun ne voit le halo que s'il a le mod lui-même.
+  Utilise-le en solo ou avec des amis d'accord.
+- Pour désinstaller : supprime le dossier
+    BepInEx\plugins\LandmarkTracker
